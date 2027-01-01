@@ -4,6 +4,21 @@ A graduate application workspace for tracking requirements and writing drafts.
 
 A checkmark can appear instantly even when saving takes time. How does an applicant know it is safe to close the window?
 
+## Workspace boundaries
+
+```mermaid
+flowchart TD
+  A[Checklist input] --> B[Pending change]
+  B --> C[Write queue]
+  C --> D[Application API]
+  D -->|Saved| E[Refresh checklist]
+  D -->|Failed| F[Keep error visible for retry]
+  G[Rich text draft] --> H[HTML filter]
+  H --> I[Clean copy of writing state]
+```
+
+The public modules cover the checklist client and the Python rich text filter. The tests replace the application API with simulated responses. The programme catalogue, server and applicant records stay private.
+
 ## Follow a change
 
 [Checklist logic](src/application_checklist.js) keeps pending edits visible, serializes writes and checks the previous update time. Failed saves stay visible and prevent a silent exit. [Styles](src/application_checklist.css) cover the responsive checklist.
